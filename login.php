@@ -7,30 +7,39 @@
     p {
       color: green;
     }
+
     div {
-      border: 1px solid;
       border-radius: 30px;
     }
+
     #principal {
-     width: 200px;
-     padding: 20px;
-     margin: auto; 
-     color: white;  
-     background:
-      linear-gradient(to right, gray, black);
-     
+      width: 200px;
+      padding: 20px;
+      margin: auto;
+      color: white;
+      background:
+        linear-gradient(to right, gray, black);
+
     }
+
     h1 {
       text-align: center;
     }
+
     .caixa {
-      padding: 15px;
+      padding-top: 15px;
+      padding-bottom: 5px;
+      width: 100%;
     }
+
     input {
       border-radius: 20px;
     }
+
     #botao {
-      width: 100%
+      width: 100%;
+      color: white;
+      background: dodgerblue;
     }
   </style>
 </head>
@@ -40,11 +49,11 @@
   <p>
 
   <div id="principal">
-    <form action="" method="POST">
+    <form action="login.php" method="POST">
       <div>
         <h1>Login<h1>
       </div>
-    <br>
+      <br>
       <div class="caixa">
         <label for="usuario">Usuário:</label>
         <input type="text" name="usuario">
@@ -60,6 +69,20 @@
       </div>
     </form>
   </div>
+
+  <div>
+    <?php
+    $usuario = $_POST['usuario'];
+    $senha = $_POST['senha'];
+
+    if ($usuario == 'Flávio' && $senha == '123') {
+      echo ("Acesso aprovado!");
+    } else {
+      echo "Acesso recusado!";
+    }
+    ?>
+  </div>
+
 </body>
 
 </html>
